@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        - DJANGO_SETTINGS_MODULE=config.settings
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    volumes:
+      - ./backend:/app/backend
+      - ./bot:/app/bot
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        - DJANGO_SETTINGS_MODULE=config.settings
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    volumes:
+      - ./backend:/app/backend
+      - ./bot:/app/bot
+      - media_volume:/app/media
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    volumes:
+      - ./frontend/src:/app/src
